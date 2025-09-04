@@ -1,0 +1,77 @@
+'assignment_1'
+class Superhero:
+    def __init__(self, name, power, origin, health=100):
+        self.name = name
+        self.power = power
+        self.origin = origin
+        self.__health = health  # Encapsulated attribute
+
+    def introduce(self):
+        return f"I am {self.name} from {self.origin}, and I wield the power of {self.power}!"
+
+    def use_power(self):
+        return f"{self.name} uses {self.power}!"
+
+    def get_health(self):
+        return self.__health
+
+    def take_damage(self, amount):
+        self.__health -= amount
+        return f"{self.name} took {amount} damage! Health is now {self.__health}."
+
+class FlyingSuperhero(Superhero):
+    def __init__(self, name, power, origin, flight_speed, health=100):
+        super().__init__(name, power, origin, health)
+        self.flight_speed = flight_speed
+
+    def fly(self):
+        return f"{self.name} flies at {self.flight_speed} km/h!"
+
+    # Polymorphism: override use_power
+    def use_power(self):
+        return f"{self.name} unleashes a sky attack with {self.power}!"
+
+hero1 = Superhero("ShadowStrike", "Invisibility", "Night City")
+hero2 = FlyingSuperhero("SkyBlazer", "Wind Blast", "Cloud Realm", 500)
+
+print(hero1.introduce())
+print(hero1.use_power())
+print(hero1.take_damage(20))
+
+print(hero2.introduce())
+print(hero2.fly())
+print(hero2.use_power())
+
+
+
+
+
+'Assignment_2'
+class Vehicle:
+    def move(self):
+        raise NotImplementedError("Subclasses must implement this method.")
+
+class Car(Vehicle):
+    def move(self):
+        return "Driving on the road 🚗"
+
+class Plane(Vehicle):
+    def move(self):
+        return "Flying through the sky ✈️"
+
+class Boat(Vehicle):
+    def move(self):
+        return "Sailing across the water 🚢"
+
+class Bicycle(Vehicle):
+    def move(self):
+        return "Pedaling down the path 🚴"
+def show_movement(vehicle):
+    print(vehicle.move())
+
+# Create instances
+vehicles = [Car(), Plane(), Boat(), Bicycle()]
+
+# Show how each moves
+for v in vehicles:
+    show_movement(v)
